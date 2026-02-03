@@ -9,7 +9,7 @@ function isValidClientName(value: string): boolean {
 function isValidStartDate(value: string): boolean {
   const inputDate = Date.parse(value)
   const currentDate = Date.now()
-  return value.length > 0 && inputDate >= currentDate
+  return inputDate >= currentDate
 }
 
 function isValidEndDate(value: string, startDate: string): boolean {

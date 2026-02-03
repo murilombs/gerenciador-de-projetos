@@ -11,8 +11,13 @@ export function useNavigation() {
     router.push('/course')
   }
 
+  function toEditProject(id: number) {
+    router.push(`/course/${id}`)
+  }
+
   return {
     toHome,
     toProjectForm,
+    toEditProject,
   }
 }

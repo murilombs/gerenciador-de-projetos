@@ -1,12 +1,88 @@
 <script setup lang="ts">
+import { useCourseStore } from '@/store'
+import DisplayCardComponent from '../DisplayCard/DisplayCard.component.vue'
 import ListHeaderComponent from '../ListHeader/ListHeader.component.vue'
+import { computed, ref } from 'vue'
+import type { ICourse } from '@/interfaces/course'
+import DeleteModalComponent from '../DeleteModal/DeleteModal.component.vue'
+
+const store = useCourseStore()
+//const list = computed(() => store.getProjectsList)
+
+const showModal = ref(false)
+const projectToDelete = ref<ICourse | null>(null)
+
+function openDeleteModal(project: ICourse) {
+  projectToDelete.value = project
+  showModal.value = true
+}
+
+function handleFavorite(project: ICourse) {
+  if (project.id) {
+    store.likeOrDisplike(project.id)
+  }
+}
+
+function handleConfirmDelete() {
+  if (projectToDelete.value && projectToDelete.value.id != null) {
+    store.deleteProject(projectToDelete.value.id)
+    projectToDelete.value = null
+    showModal.value = false
+  }
+}
+
+const showFavoritesOnly = ref(false)
+const activeSort = ref('alfabetica')
+
+const list = computed(() => {
+  let projects = [...store.getProjectsList]
+
+  if (showFavoritesOnly.value) {
+    projects = projects.filter((p) => p.favorite)
+  }
+
+  return projects.sort((a, b) => {
+    if (activeSort.value === 'alfabetica') {
+      return a.name.localeCompare(b.name)
+    }
+
+    if (activeSort.value === 'recentes') {
+      return new Date().getTime() - new Date(a.start_date).getTime()
+    }
+
+    if (activeSort.value === 'prazo') {
+      return new Date().getTime() - new Date(b.end_date).getTime()
+    }
+    return 0
+  })
+})
 </script>
+
 <template>
-  <div>
-    <ListHeaderComponent />
-  </div>
-  <div>
-    <h1>AQUI</h1>
+  <div class="page">
+    <ListHeaderComponent v-model:only-favorites="showFavoritesOnly" v-model:sort-by="activeSort" />
+    <section class="cards-grid">
+      <DisplayCardComponent
+        v-for="(project, index) in list"
+        :key="index"
+        :item="project"
+        @remove="openDeleteModal"
+        @toggle-favorite="handleFavorite"
+      />
+      <DeleteModalComponent
+        v-model:modal-value="showModal"
+        :project-name="projectToDelete?.name"
+        @confirm="handleConfirmDelete"
+      />
+    </section>
   </div>
 </template>
-<style scoped></style>
+
+<style scoped>
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* max 5 */
+  gap: 16px;
+  margin-top: 24px;
+}
+</style>

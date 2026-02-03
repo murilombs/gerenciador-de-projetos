@@ -12,7 +12,12 @@ const router = createRouter({
     },
     {
       path: '/course',
-      name: 'course',
+      name: 'Novo Projeto',
+      component: NewProjectForm,
+    },
+    {
+      path: '/course/:id',
+      name: 'Editar Projeto',
       component: NewProjectForm,
     },
     // route level code-splitting

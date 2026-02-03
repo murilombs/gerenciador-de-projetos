@@ -2,11 +2,6 @@
 import { useNavigation } from '@/services/useNavigation'
 
 const { toHome } = useNavigation()
-// import { useRouter } from 'vue-router'
-// const router = useRouter()
-// function changeRoute() {
-//   router.replace('/')
-// }
 </script>
 
 <template>
@@ -31,9 +26,6 @@ const { toHome } = useNavigation()
   justify-content: center;
   align-items: center;
   position: fixed;
-  /* top: 0; */
-  /* left: 0; */
-  /* padding: 5px 0px; */
 }
 
 .logo {

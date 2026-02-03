@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import InputComponent from '@/components/InputComponent/InputComponent.component.vue'
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useCourseStore } from '@/store'
 import type { ICourse } from '@/interfaces/course'
 import ImageUploadComponent from '@/components/ImageUpload/ImageUpload.component.vue'
@@ -11,8 +11,13 @@ import {
   isValidEndDate,
 } from '@/services/validations'
 import { useNavigation } from '@/services/useNavigation'
+import { useRoute } from 'vue-router'
 const store = useCourseStore()
+const route = useRoute()
 const { toHome } = useNavigation()
+
+const isEdit = computed(() => !!route.params.id)
+const hasID = computed(() => route.params.id as number | undefined)
 
 const project = ref<ICourse>({
   name: '',
@@ -20,6 +25,7 @@ const project = ref<ICourse>({
   start_date: '',
   end_date: '',
   thumbnail: null,
+  favorite: false,
 })
 
 const errors = ref({
@@ -56,7 +62,7 @@ function validateForm(): boolean {
 function saveProject(project: ICourse) {
   const isValid = validateForm()
   if (!isValid) return
-  store.addNewProject({ ...project, id: store.getListLength })
+  isEdit.value ? store.updateProject(project, Number(hasID.value)) : store.addNewProject(project)
 }
 
 const isFormValid = computed(() => {
@@ -67,6 +73,18 @@ const isFormValid = computed(() => {
     isValidEndDate(project.value.end_date, project.value.start_date)
   )
 })
+
+function fillToEdit() {
+  if (!hasID.value) return
+  const projectID = Number(hasID.value)
+  const projectFromStore = store.getProjectById(projectID)
+  if (!projectFromStore) return
+  project.value = {
+    ...projectFromStore,
+  }
+}
+
+onMounted(fillToEdit)
 </script>
 
 <template>
@@ -75,7 +93,7 @@ const isFormValid = computed(() => {
       <img src="@/assets/arrow-left.svg" alt="voltar" height="16" width="16" />
       <span> Voltar </span>
     </div>
-    <span class="titile">Novo projeto</span>
+    <span class="titile">{{ isEdit ? 'Editar projeto' : 'Novo projeto' }}</span>
   </div>
 
   <div class="form-box">

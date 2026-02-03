@@ -35,6 +35,7 @@ import GeneralHeader from './components/GeneralHeader/GeneralHeader.vue'
 .app-header {
   height: 80px;
   width: 100%;
+  z-index: 1000;
 }
 
 .app-content {
