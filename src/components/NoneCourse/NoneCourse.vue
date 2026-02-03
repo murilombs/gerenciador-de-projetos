@@ -8,12 +8,10 @@ import NewProjectBtnComponent from '../newProjectBtn/newProjectBtn.component.vue
       <p>Clique no botão abaixo para criar o primeiro e gerenciá-lo.</p>
       <NewProjectBtnComponent />
     </div>
-    <!-- <div>AQUI</div> -->
   </div>
 </template>
 <style scoped>
 .box {
-  /* height: calc(100vh - 80px); */
   height: 85vh;
   display: flex;
   justify-content: center;

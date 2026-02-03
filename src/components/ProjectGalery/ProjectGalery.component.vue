@@ -86,7 +86,7 @@ const list = computed(() => {
 <style scoped>
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* max 5 */
+  grid-template-columns: repeat(5, 1fr);
   gap: 16px;
   margin-top: 24px;
 }

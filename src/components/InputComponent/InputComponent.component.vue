@@ -5,6 +5,7 @@ defineProps<{
   inputType: 'text' | 'date' | 'email' | 'number'
   required?: boolean
   error?: string
+  icon?: string
 }>()
 
 const emit = defineEmits<{
@@ -22,7 +23,6 @@ function onInput(event: Event) {
       <span class="title">{{ titulo }}</span>
       <span v-if="required" class="required">(Obrigatório)</span>
     </label>
-
     <input
       class="input-field"
       :class="{ error: error }"

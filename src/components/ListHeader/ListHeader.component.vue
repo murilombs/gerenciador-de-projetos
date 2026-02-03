@@ -23,6 +23,7 @@ const projectsOnStore = computed(() => {
     <div class="projects-counter">
       <span>Projetos {{ projectsOnStore ? `(${store.getListLength})` : '' }}</span>
     </div>
+
     <div class="galery-controlers">
       <v-switch
         class="custom-switch"
@@ -30,7 +31,9 @@ const projectsOnStore = computed(() => {
         label="Apenas Favoritos"
         inset
         hide-details
+        density="compact"
       ></v-switch>
+
       <v-select
         class="custom-select"
         v-model="sortBy"
@@ -38,8 +41,11 @@ const projectsOnStore = computed(() => {
         item-title="title"
         item-value="value"
         variant="outlined"
-      >
-      </v-select>
+        hide-details
+        density="compact"
+        menu-icon="mdi-chevron-down"
+      ></v-select>
+
       <NewProjectBtnComponent />
     </div>
   </div>
@@ -47,22 +53,19 @@ const projectsOnStore = computed(() => {
 
 <style scoped>
 .listHeader-container {
-  height: 40px;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
 }
 
 .projects-counter {
   font-weight: 600;
   font-size: 24px;
   color: #1f1283;
-}
-
-.projects-counter.p {
-  font-weight: 400;
-  font-size: 17px;
-  color: #695ccd;
+  display: flex;
+  align-items: center;
 }
 
 .galery-controlers {
@@ -70,19 +73,30 @@ const projectsOnStore = computed(() => {
   flex-direction: row;
   align-items: center;
   gap: 16px;
-  width: 45%;
 }
 
-:deep(.custom-switch .v-switch__track) {
-  background-color: #53525d;
+:deep(.custom-switch) {
+  margin-top: 0;
 }
 
-:deep(.custom-switch .v-selection-control--dirty .v-switch__track) {
-  background-color: #ffb23d;
+:deep(.custom-select) {
+  min-width: 220px;
 }
 
-:deep(.custom-select .v-field) {
-  height: 40px;
-  border-radius: 8px;
+:deep(.v-input__control) {
+  display: flex;
+  align-items: center;
+}
+
+:deep(.custom-select .v-field__input) {
+  min-height: 40px !important;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+:deep(.custom-switch .v-selection-control) {
+  min-height: 40px;
 }
 </style>

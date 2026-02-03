@@ -63,6 +63,7 @@ function saveProject(project: ICourse) {
   const isValid = validateForm()
   if (!isValid) return
   isEdit.value ? store.updateProject(project, Number(hasID.value)) : store.addNewProject(project)
+  toHome()
 }
 
 const isFormValid = computed(() => {
@@ -166,7 +167,6 @@ onMounted(fillToEdit)
   align-items: center;
   justify-content: center;
   height: 85vh;
-  /* margin: 70px 24px; */
   background-color: transparent;
   border-style: solid;
   border-color: #dcdcdc;

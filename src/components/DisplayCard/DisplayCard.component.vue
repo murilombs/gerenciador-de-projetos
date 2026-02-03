@@ -2,7 +2,6 @@
 import type { ICourse } from '@/interfaces/course'
 import defaultImg from '@/assets/default-img.png'
 import { useNavigation } from '@/services/useNavigation'
-import { onMounted } from 'vue'
 const { item } = defineProps<{ item: ICourse }>()
 const { toEditProject } = useNavigation()
 
@@ -14,7 +13,12 @@ function remove() {
 
 function formatDates(date: string) {
   const value = new Date(date)
-  return value.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
+  return value.toLocaleDateString('pt-BR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
 }
 
 function toProjectPage(item: ICourse) {
@@ -28,10 +32,6 @@ function favoriteControl() {
 function displayImage() {
   return item.thumbnail ? (item.thumbnail as string) : defaultImg
 }
-
-onMounted(() => {
-  console.log(item.thumbnail)
-})
 </script>
 
 <template>

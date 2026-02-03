@@ -13,16 +13,6 @@ import GeneralHeader from './components/GeneralHeader/GeneralHeader.vue'
       <RouterView />
     </main>
   </div>
-  <!-- <header>
-    <GeneralHeader />
-  </header>
-  <div class="layout">
-    <div class="background-base">
-      <div class="content">
-        <RouterView />
-      </div>
-    </div>
-  </div> -->
 </template>
 
 <style scoped>
@@ -43,28 +33,4 @@ import GeneralHeader from './components/GeneralHeader/GeneralHeader.vue'
   background-color: #f4f2ff;
   padding: 24px;
 }
-
-/* header {
-  width: 100%;
-}
-
-.layout {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.background-base {
-  flex: 1;
-  width: 100%;
-  height: calc(100vh - 80px);
-  background-color: #f4f2ff;
-  display: flex;
-  justify-content: center;
-}
-
-.content {
-  width: 100%;
-  padding: 24px;
-} */
 </style>
