@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 export const useCourseStore = defineStore('project', {
   state: () => ({
     projectList: [] as Array<ICourse>,
+    searchQuery: '',
   }),
   getters: {
     getProjectsList(state) {
@@ -14,6 +15,11 @@ export const useCourseStore = defineStore('project', {
     },
     getProjectById(state) {
       return (id: number) => state.projectList.find((project) => project.id === id)
+    },
+    getProjectsByName(state) {
+      const searchName = state.searchQuery.trim().toLowerCase()
+      if (!searchName) return state.projectList
+      return state.projectList.filter((project) => project.name.toLowerCase().includes(searchName))
     },
   },
   actions: {
@@ -40,6 +46,9 @@ export const useCourseStore = defineStore('project', {
       if (!project) return
 
       this.projectList.splice(index, 1, { ...project, favorite: !project.favorite })
+    },
+    setSearchQuery(term: string) {
+      this.searchQuery = term
     },
   },
 })

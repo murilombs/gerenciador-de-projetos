@@ -2,6 +2,7 @@
 import type { ICourse } from '@/interfaces/course'
 import defaultImg from '@/assets/default-img.png'
 import { useNavigation } from '@/services/useNavigation'
+import { onMounted } from 'vue'
 const { item } = defineProps<{ item: ICourse }>()
 const { toEditProject } = useNavigation()
 
@@ -23,11 +24,19 @@ function toProjectPage(item: ICourse) {
 function favoriteControl() {
   emit('toggleFavorite', item)
 }
+
+function displayImage() {
+  return item.thumbnail ? (item.thumbnail as string) : defaultImg
+}
+
+onMounted(() => {
+  console.log(item.thumbnail)
+})
 </script>
 
 <template>
   <v-card class="custom-card">
-    <v-img height="230" :src="defaultImg" cover>
+    <v-img height="230" :src="displayImage()" cover>
       <div class="card-actions">
         <v-btn icon variant="text" size="small" @click="favoriteControl()">
           <img

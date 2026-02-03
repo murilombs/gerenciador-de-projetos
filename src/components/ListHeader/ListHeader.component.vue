@@ -36,7 +36,7 @@ const projectsOnStore = computed(() => {
         v-model="sortBy"
         :items="sortOptions"
         item-title="title"
-        item-value=""
+        item-value="value"
         variant="outlined"
       >
       </v-select>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { fileToBase64 } from '@/services/fileToBase6'
 import { ref, watch } from 'vue'
 
 const props = defineProps<{
@@ -6,7 +7,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: File | null): void
+  (e: 'update:modelValue', value: string | null): void
 }>()
 
 const inputRef = ref<HTMLInputElement | null>(null)
@@ -16,11 +17,12 @@ function openFilePicker() {
   inputRef.value?.click()
 }
 
-function onFileChange(event: Event) {
+async function onFileChange(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0]
   if (!file) return
 
-  emit('update:modelValue', file)
+  const base64 = await fileToBase64(file)
+  emit('update:modelValue', base64)
   previewUrl.value = URL.createObjectURL(file)
 }
 
@@ -47,7 +49,7 @@ watch(
 
     <div class="upload-box" @click="openFilePicker">
       <template v-if="previewUrl">
-        <img :src="previewUrl" alt="Visualizacao" />
+        <img class="preview-image" :src="previewUrl" alt="Visualizacao" />
       </template>
 
       <template v-else>
@@ -82,6 +84,13 @@ watch(
   gap: 12px;
   cursor: pointer;
   transition: 0.2s;
+  overflow: hidden;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .upload-box:hover {

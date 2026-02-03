@@ -7,7 +7,6 @@ import type { ICourse } from '@/interfaces/course'
 import DeleteModalComponent from '../DeleteModal/DeleteModal.component.vue'
 
 const store = useCourseStore()
-//const list = computed(() => store.getProjectsList)
 
 const showModal = ref(false)
 const projectToDelete = ref<ICourse | null>(null)
@@ -35,11 +34,13 @@ const showFavoritesOnly = ref(false)
 const activeSort = ref('alfabetica')
 
 const list = computed(() => {
-  let projects = [...store.getProjectsList]
+  let projects = [...store.getProjectsByName]
 
   if (showFavoritesOnly.value) {
     projects = projects.filter((p) => p.favorite)
   }
+
+  const now = Date.now()
 
   return projects.sort((a, b) => {
     if (activeSort.value === 'alfabetica') {
@@ -47,11 +48,15 @@ const list = computed(() => {
     }
 
     if (activeSort.value === 'recentes') {
-      return new Date().getTime() - new Date(a.start_date).getTime()
+      const difA = Math.abs(new Date(a.start_date).getTime() - now)
+      const difB = Math.abs(new Date(b.start_date).getTime() - now)
+      return difA - difB
     }
 
     if (activeSort.value === 'prazo') {
-      return new Date().getTime() - new Date(b.end_date).getTime()
+      const difA = Math.abs(new Date(a.end_date).getTime() - now)
+      const difB = Math.abs(new Date(b.end_date).getTime() - now)
+      return difA - difB
     }
     return 0
   })
